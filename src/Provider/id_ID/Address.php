@@ -81,7 +81,8 @@ class Address extends \Faker\Provider\Address
         'Kalimantan Tengah', 'Kalimantan Selatan', 'Kalimantan Timur',
         'Kalimantan Utara', 'Sulawesi Selatan', 'Sulawesi Utara', 'Gorontalo',
         'Sulawesi Tengah', 'Sulawesi Barat', 'Sulawesi Tenggara', 'Maluku',
-        'Maluku Utara', 'Papua Barat', 'Papua',
+        'Maluku Utara', 'Papua Barat', 'Papua', 'Papua Selatan', 'Papua Tengah',
+        'Papua Pegunungan', 'Papua Barat Daya',
     ];
 
     /**
@@ -96,7 +97,7 @@ class Address extends \Faker\Provider\Address
         'Lampung', 'Banten', 'DKI', 'Jabar', 'Jateng', 'Jatim', 'NTT', 'DIY',
         'Bali', 'NTB', 'Kalbar', 'Kalteng', 'Kalsel', 'Kaltim', 'Kaltara', 'Sulsel',
         'Sulut', 'Gorontalo', 'Sulteng', 'Sulbar', 'Sultra', 'Maluku', 'Malut',
-        'Pabar', 'Papua',
+        'Pabar', 'Papua', 'Papsel', 'Papteng', 'Papgun', 'PBD',
     ];
 
     /**
