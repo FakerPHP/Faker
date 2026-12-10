@@ -37,4 +37,15 @@ final class BarcodeTest extends TestCase
         self::assertMatchesRegularExpression('/^\d{13}$/i', $code);
         self::assertTrue(Ean::isValid($code));
     }
+
+    public function testIsbn13DoesNotGenerateIsmnPrefix(): void
+    {
+        for ($i = 0; $i < 100; ++$i) {
+            $code = $this->faker->isbn13();
+            self::assertMatchesRegularExpression('/^\d{13}$/i', $code);
+            self::assertTrue(Ean::isValid($code));
+            // 9790 is the ISMN (sheet music) prefix, not a valid ISBN-13.
+            self::assertStringStartsNotWith('9790', $code);
+        }
+    }
 }

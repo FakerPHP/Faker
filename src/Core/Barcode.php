@@ -45,7 +45,14 @@ final class Barcode implements Extension\BarcodeExtension
 
     public function isbn13(): string
     {
-        $code = '97' . $this->numberExtension->numberBetween(8, 9) . Extension\Helper::numerify(str_repeat('#', 9));
+        // The 978 group allows any following digits, but in the 979 group the
+        // 9790 prefix is reserved for ISMN (sheet music) and is not a valid
+        // ISBN-13, so the first digit after 979 must be 1-9.
+        if ($this->numberExtension->numberBetween(8, 9) === 9) {
+            $code = '979' . $this->numberExtension->numberBetween(1, 9) . Extension\Helper::numerify(str_repeat('#', 8));
+        } else {
+            $code = '978' . Extension\Helper::numerify(str_repeat('#', 9));
+        }
 
         return sprintf('%s%s', $code, Calculator\Ean::checksum($code));
     }
