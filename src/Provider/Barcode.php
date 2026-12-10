@@ -100,7 +100,14 @@ class Barcode extends Base
      */
     public function isbn13()
     {
-        $code = '97' . self::numberBetween(8, 9) . static::numerify(str_repeat('#', 9));
+        // The 978 group allows any following digits, but in the 979 group the
+        // 9790 prefix is reserved for ISMN (sheet music) and is not a valid
+        // ISBN-13, so the first digit after 979 must be 1-9.
+        if (self::numberBetween(8, 9) === 9) {
+            $code = '979' . self::numberBetween(1, 9) . static::numerify(str_repeat('#', 8));
+        } else {
+            $code = '978' . static::numerify(str_repeat('#', 9));
+        }
 
         return $code . Ean::checksum($code);
     }
