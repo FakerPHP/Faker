@@ -13,8 +13,11 @@ use Faker\Extension\Extension;
  */
 class UniqueGenerator
 {
+    /**
+     * @var Extension|Generator
+     */
     protected $generator;
-    protected $maxRetries;
+    protected int $maxRetries;
 
     /**
      * Maps from method names to a map with serialized result keys.
@@ -26,21 +29,20 @@ class UniqueGenerator
      *
      * @var array<string, array<string, null>>
      */
-    protected $uniques = [];
+    protected array $uniques = [];
 
     /**
      * @param Extension|Generator                $generator
-     * @param int                                $maxRetries
      * @param array<string, array<string, null>> $uniques
      */
-    public function __construct($generator, $maxRetries = 10000, &$uniques = [])
+    public function __construct($generator, int $maxRetries = 10000, array &$uniques = [])
     {
         $this->generator = $generator;
         $this->maxRetries = $maxRetries;
         $this->uniques = &$uniques;
     }
 
-    public function ext(string $id)
+    public function ext(string $id): self
     {
         return new self($this->generator->ext($id), $this->maxRetries, $this->uniques);
     }
@@ -48,11 +50,9 @@ class UniqueGenerator
     /**
      * Catch and proxy all generator calls but return only unique values
      *
-     * @param string $attribute
-     *
      * @deprecated Use a method instead.
      */
-    public function __get($attribute)
+    public function __get(string $attribute)
     {
         trigger_deprecation('fakerphp/faker', '1.14', 'Accessing property "%s" is deprecated, use "%s()" instead.', $attribute, $attribute);
 
@@ -61,11 +61,8 @@ class UniqueGenerator
 
     /**
      * Catch and proxy all generator calls with arguments but return only unique values
-     *
-     * @param string $name
-     * @param array  $arguments
      */
-    public function __call($name, $arguments)
+    public function __call(string $name, array $arguments)
     {
         if (!isset($this->uniques[$name])) {
             $this->uniques[$name] = [];

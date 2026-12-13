@@ -10,8 +10,11 @@ namespace Faker;
  */
 class ChanceGenerator
 {
+    /**
+     * @var Extension\Extension|Generator
+     */
     private $generator;
-    private $weight;
+    private float $weight;
     protected $default;
 
     /**
@@ -24,7 +27,7 @@ class ChanceGenerator
         $this->weight = $weight;
     }
 
-    public function ext(string $id)
+    public function ext(string $id): self
     {
         return new self($this->generator->ext($id), $this->weight, $this->default);
     }
@@ -32,22 +35,16 @@ class ChanceGenerator
     /**
      * Catch and proxy all generator calls but return only valid values
      *
-     * @param string $attribute
-     *
      * @deprecated Use a method instead.
      */
-    public function __get($attribute)
+    public function __get(string $attribute)
     {
         trigger_deprecation('fakerphp/faker', '1.14', 'Accessing property "%s" is deprecated, use "%s()" instead.', $attribute, $attribute);
 
         return $this->__call($attribute, []);
     }
 
-    /**
-     * @param string $name
-     * @param array  $arguments
-     */
-    public function __call($name, $arguments)
+    public function __call(string $name, array $arguments)
     {
         if (Extension\Helper::randomNumberBetween(1, 100) <= (100 * $this->weight)) {
             return call_user_func_array([$this->generator, $name], $arguments);

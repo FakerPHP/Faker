@@ -21,28 +21,22 @@ class DefaultGenerator
         $this->default = $default;
     }
 
-    public function ext()
+    public function ext(): self
     {
         return $this;
     }
 
     /**
-     * @param string $attribute
-     *
      * @deprecated Use a method instead.
      */
-    public function __get($attribute)
+    public function __get(string $attribute)
     {
         trigger_deprecation('fakerphp/faker', '1.14', 'Accessing property "%s" is deprecated, use "%s()" instead.', $attribute, $attribute);
 
         return $this->default;
     }
 
-    /**
-     * @param string $method
-     * @param array  $attributes
-     */
-    public function __call($method, $attributes)
+    public function __call(string $method, array $attributes)
     {
         return $this->default;
     }
