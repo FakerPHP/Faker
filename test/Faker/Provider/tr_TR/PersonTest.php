@@ -16,7 +16,8 @@ final class PersonTest extends TestCase
             $number = $this->faker->tcNo;
 
             self::assertEquals(11, strlen($number));
-            self::assertTrue($this->faker->tcNoisValid($number));
+                        self::assertNotSame('0', $number[0]);
+self::assertTrue($this->faker->tcNoisValid($number));
         }
     }
 
