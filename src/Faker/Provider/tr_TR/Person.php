@@ -104,7 +104,7 @@ class Person extends \Faker\Provider\Person
      */
     public function tcNo()
     {
-                $randomDigits = static::numerify('%########');
+        $randomDigits = static::numerify('%########');
         $checksum = self::tcNoChecksum($randomDigits);
 
         return $randomDigits . $checksum;
