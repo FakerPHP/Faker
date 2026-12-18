@@ -20,6 +20,15 @@ final class PersonTest extends TestCase
         }
     }
 
+    public function testTcNoDoesNotStartWithZero(): void
+    {
+        // A T.C. Kimlik No never starts with 0. With a random first digit,
+        // about 1 in 10 generated numbers did.
+        for ($i = 0; $i < 1000; ++$i) {
+            self::assertNotSame('0', $this->faker->tcNo[0]);
+        }
+    }
+
     public function tcNoChecksumProvider()
     {
         return [
