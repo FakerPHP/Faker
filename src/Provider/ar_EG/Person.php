@@ -88,21 +88,29 @@ class Person extends \Faker\Provider\Person
      */
     public static function nationalIdNumber($gender = null)
     {
-        $randomBirthDateTimestamp = Extension\Helper::randomNumberBetween(strtotime('1950-Jan-10'), strtotime('2005-Dec-25'));
+        // Birth date within the last 100 years, never in the future.
+        $randomBirthDateTimestamp = Extension\Helper::randomNumberBetween(strtotime('-100 years'), strtotime('today'));
 
-        $centuryId = ((int) date('Y', $randomBirthDateTimestamp)) >= 2000 ? 3 : 2;
+        // 2 for people born in the 1900s, 3 for people born in the 2000s.
+        $centuryId = intdiv((int) date('Y', $randomBirthDateTimestamp), 100) - 17;
         $fullBirthDate = date('ymd', $randomBirthDateTimestamp);
         $governorateId = Address::governorateId();
-        $birthRegistrationSequence = Extension\Helper::randomNumberBetween(1, 500);
 
+        // Digits 10-13 are the birth registration sequence; digit 13 is odd
+        // for males and even for females. The sequence is never 0000.
         if ($gender === static::GENDER_MALE) {
-            $birthRegistrationSequence |= 1; // Convert to the nearest odd number
+            $birthRegistrationSequence = Extension\Helper::randomNumberBetween(0, 4999) * 2 + 1;
         } elseif ($gender === static::GENDER_FEMALE) {
-            $birthRegistrationSequence &= ~1; // Convert to the nearest even number
+            $birthRegistrationSequence = Extension\Helper::randomNumberBetween(1, 4999) * 2;
+        } else {
+            $birthRegistrationSequence = Extension\Helper::randomNumberBetween(1, 9999);
         }
 
         $birthRegistrationSequence = str_pad((string) $birthRegistrationSequence, 4, '0', STR_PAD_LEFT);
-        $randomCheckDigit = Extension\Helper::randomNumberBetween(1, 9);
+
+        // The algorithm for the final check digit is not officially
+        // published, so a random digit is used.
+        $randomCheckDigit = Extension\Helper::randomNumberBetween(0, 9);
 
         return $centuryId . $fullBirthDate . $governorateId . $birthRegistrationSequence . $randomCheckDigit;
     }

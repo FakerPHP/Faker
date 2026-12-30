@@ -3,6 +3,7 @@
 ## [Unreleased](https://github.com/FakerPHP/Faker/compare/v1.23.0...main)
 
 - Fixed polish license plates (#685)
+- Fixed `ar_EG` national ID numbers: added the missing Giza governorate code, birth dates are no longer limited to 1950-2005, and the birth registration sequence can no longer be `0000`
 - Removed legacy autoloader (#762)
 - Removed functionality for populating ORM entities and models (#764)
 - Added a PHP version support policy (#752)
